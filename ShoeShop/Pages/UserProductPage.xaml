@@ -112,7 +112,7 @@
                 </Style>
             </ListView.Resources>
         </ListView>
-
+        <Button Grid.Row="3" Content="Добавить товар" Name="BtnAddProduct" HorizontalAlignment="Right" Margin="10,10,140,10" Width="120" Height="30" FontSize="14" Background="#70B2AF" Click="BtnAddProduct_Click"/>
         <Button Grid.Row="3" Content="Заказы" Name="BtnOrders" HorizontalAlignment="Right" Margin="10" Width="120" Height="30" FontSize="14" Background="#70B2AF" Click="BtnOrder_Click"/>
     </Grid>
 </Page>

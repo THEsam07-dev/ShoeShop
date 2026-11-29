@@ -20,14 +20,15 @@ namespace ShoeShop.Pages
             this.DataContext = _currentUser;
 
             // Проверка роли
-            if (_currentUser.Roles != null &&
-           (_currentUser.Roles.RoleName == "Менеджер" || _currentUser.Roles.RoleName == "Администратор"))
+            if (_currentUser.Roles != null && (_currentUser.Roles.RoleName == "Менеджер" || _currentUser.Roles.RoleName == "Администратор"))
             {
                 BtnOrders.Visibility = Visibility.Visible;
+                BtnAddProduct.Visibility = Visibility.Visible; // Показываем кнопку добавления
             }
             else
             {
-                BtnOrders.Visibility = Visibility.Collapsed; // Скрываем для обычных юзеров
+                BtnOrders.Visibility = Visibility.Collapsed;
+                BtnAddProduct.Visibility = Visibility.Collapsed; // Скрываем
             }
 
             ComboCategory.SelectedIndex = 0;
@@ -115,43 +116,55 @@ namespace ShoeShop.Pages
             {
                 int productId = (int)button.CommandParameter;
 
-                // 1. Ищем или создаем активный (неоплаченный) заказ для текущего пользователя
-                // В таблице Orders должен быть статус, но пока допустим, что мы просто создаем новый заказ
-                Orders newOrder = new Orders
-                {
-                    OrderDate = DateTime.Now,
-                    UserId = _currentUser.UserId // Берем ID авторизованного пользователя
-                };
-                App.Context.Orders.Add(newOrder);
-                App.Context.SaveChanges(); // Сохраняем, чтобы получить OrderId
-
-                // 2. В реальности здесь нужно спросить у пользователя размер!
-                // Для простоты берем первый доступный размер этого товара
+                // 1. Ищем товар на складе, чтобы узнать его цену и размер
+                // (Для простоты берем первый доступный размер)
                 var stockItem = App.Context.StockItems.FirstOrDefault(s => s.ProductId == productId && s.AvailableQuantity > 0);
+                var product = App.Context.Products.FirstOrDefault(p => p.ProductId == productId);
 
-                if (stockItem != null)
+                if (stockItem != null && product != null)
                 {
-                    // 3. Создаем позицию заказа
+                    // 2. Создаем новый заказ для текущего пользователя
+                    Orders newOrder = new Orders
+                    {
+                        OrderDate = DateTime.Now,
+                        UserId = _currentUser.UserId
+                    };
+                    App.Context.Orders.Add(newOrder);
+                    App.Context.SaveChanges(); // Сохраняем, чтобы заказ получил свой OrderId
+
+                    // 3. Добавляем товар в этот заказ (OrderItems)
                     OrderItems newItem = new OrderItems
                     {
                         OrderId = newOrder.OrderId,
                         ProductId = productId,
                         SizeId = stockItem.SizeId,
-                        Quantity = 1,
-                        UnitPrice = App.Context.Products.First(p => p.ProductId == productId).Price
+                        Quantity = 1, // По умолчанию 1 шт.
+                        UnitPrice = product.Price
                     };
                     App.Context.OrderItems.Add(newItem);
 
                     // 4. Уменьшаем остаток на складе
                     stockItem.AvailableQuantity -= 1;
 
-                    App.Context.SaveChanges();
-                    MessageBox.Show("Товар добавлен в заказ!");
+                    App.Context.SaveChanges(); // Сохраняем изменения
+                    MessageBox.Show("Товар успешно добавлен в заказ!", "Успех");
                 }
                 else
                 {
-                    MessageBox.Show("Этого товара нет в наличии!");
+                    MessageBox.Show("Этого товара нет в наличии!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
+            }
+        }
+        private void BtnAddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            // Создаем экземпляр окна
+            AddProductWindow addWindow = new AddProductWindow();
+
+            // ShowDialog() открывает окно так, что пользователь не может вернуться назад, пока не закроет его.
+            // Если в окне сохранение прошло успешно (DialogResult = true), обновляем список.
+            if (addWindow.ShowDialog() == true)
+            {
+                UpdateProduct(); // Обновляем ListView, чтобы новый товар сразу появился на экране
             }
         }
     }
