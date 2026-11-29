@@ -23,8 +23,12 @@ namespace ShoeShop
         public MainWindow()
         {
             InitializeComponent();
-            //добавление навигации внутри фрейма
             FrameMain.Navigate(new Pages.ProductPage());
+        }
+
+        private void Enter_ButtonClick(object sender, RoutedEventArgs e)
+        {
+            FrameMain.Navigate(new Pages.AuthorizationPage());
         }
     }
 }

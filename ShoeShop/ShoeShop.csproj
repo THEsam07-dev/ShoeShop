@@ -70,6 +70,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="ViewModels\ProductViewModel.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -144,7 +145,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\АuthorizationPage.xaml">
+    <Page Include="Pages\AuthorizationPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -156,8 +157,8 @@
     <Compile Include="Pages\UserProductPage.xaml.cs">
       <DependentUpon>UserProductPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Pages\АuthorizationPage.xaml.cs">
-      <DependentUpon>АuthorizationPage.xaml</DependentUpon>
+    <Compile Include="Pages\AuthorizationPage.xaml.cs">
+      <DependentUpon>AuthorizationPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -232,10 +233,7 @@
     <Resource Include="Image\IMG_WS_185535.png" />
     <Resource Include="Image\IMG_WS_185538.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Controls\" />
-    <Folder Include="Convertors\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="DataBase\ShoeStore.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

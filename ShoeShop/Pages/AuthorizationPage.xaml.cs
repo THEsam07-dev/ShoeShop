@@ -19,23 +19,25 @@ namespace ShoeShop.Pages
     /// <summary>
     /// Логика взаимодействия для АuthorizationPage.xaml
     /// </summary>
-    public partial class АuthorizationPage : Page
+    public partial class AuthorizationPage : Page
     {
-        public АuthorizationPage()
+        public AuthorizationPage()
         {
             InitializeComponent();
         }
+
         private void GoBack(object sender, RoutedEventArgs e)
         {
             NavigationService.GoBack();
         }
+
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
-            var currenuser = App.Context.Users.FirstOrDefault(p => p.Login == TBoxLogin.Text);
-            if (currenuser != null)
+            var currentUser = App.Context.Users.FirstOrDefault(p => p.Login == TBoxLogin.Text);
+            if (currentUser != null)
             {
-                App.CurrentUser = currenuser;
-                NavigationService.Navigate(new UserProductPage(currenuser));
+                App.CurrentUser = currentUser;
+                NavigationService.Navigate(new UserProductPage(currentUser));
             }
             else
             {

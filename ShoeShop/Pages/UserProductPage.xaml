@@ -6,8 +6,7 @@
       xmlns:local="clr-namespace:ShoeShop.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="UserProductPage">
-
+      Title="Список Товаров">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
@@ -15,14 +14,105 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
+
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" VerticalAlignment="Center">
-            <TextBlock Text="Здрваствуйте, " FontFamily="Calibri" FontSize="14"/>
-            <TextBlock Text="{Binding LastName}" FontFamily="Calibri" FontSize="14"/>
-            <TextBlock Text=" "/>
-            <TextBlock Text="{Binding FirstName}" FontFamily="Calibri" FontSize="14"/>
+            <TextBlock Text="Здравствуйте, " FontFamily="Calibri" FontSize="14"/>
+            <TextBlock Text="{Binding LastName}" FontFamily="Calibri" FontSize="14" FontWeight="Bold"/>
+            <TextBlock Text=" " FontFamily="Calibri" FontSize="14"/>
+            <TextBlock Text="{Binding FirstName}" FontFamily="Calibri" FontSize="14" FontWeight="Bold"/>
         </StackPanel>
-        <LastView Grid.Row="2" Name="LViewProduct">
-            
-        </LastView>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <ComboBox Margin="5" Width="150" Name="ComboSortBy" SelectionChanged="ComboSortBy_SelectionChanged">
+                <ComboBoxItem Content="По возрастанию цены"/>
+                <ComboBoxItem Content="По убыванию цены"/>
+            </ComboBox>
+
+            <ComboBox Margin="5" Width="150" Name="ComboCategory" SelectionChanged="ComboCategorty_SelectionChanged">
+                <ComboBoxItem Content="Все"/>
+                <ComboBoxItem Content="Детская обувь"/>
+                <ComboBoxItem Content="Женская обувь"/>
+                <ComboBoxItem Content="Мужская обувь"/>
+            </ComboBox>
+
+            <TextBox x:Name="TBoxSearch" Width="150" Margin="5" TextChanged="TBoxSearch_TextChanged"/>
+        </StackPanel>
+
+        <Button Content="Назад" Grid.Row="0" Name="BtnGoBack" HorizontalAlignment="Right" FontFamily="Calibri" FontSize="14" Margin="10"
+                Width="120" Height="30" Background="#70B2AF" Click="BtnGoBack_Click"/>
+
+        <ListView Grid.Row="2" x:Name="LViewProduct" HorizontalContentAlignment="Stretch">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <!-- Картинка -->
+                            <ColumnDefinition Width="*"/>
+                            <!-- Информация -->
+                            <ColumnDefinition Width="250"/>
+                            <!-- Цена и кнопка -->
+                        </Grid.ColumnDefinitions>
+
+                        <Image Width="100" Height="100" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Image.Source>
+                                <PriorityBinding>
+                                    <Binding Path="ImagePath"/>
+                                    <Binding Source="/Image/picture.png"/>
+                                </PriorityBinding>
+                            </Image.Source>
+                        </Image>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="10,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding ManufactureName}" FontWeight="Bold" FontFamily="Calibri" FontSize="18"/>
+                                <TextBlock Text=" | " FontFamily="Calibri" FontSize="16" Margin="5, 0, 5, 0"/>
+                                <TextBlock Text="{Binding ProductName}" FontWeight="Bold" FontFamily="Calibri" FontSize="18"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="Размеры в наличии: " FontFamily="Calibri" FontSize="14" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding SizeRange}" FontFamily="Calibri" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="Состав: " FontFamily="Calibri" FontSize="14" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Composition}" FontFamily="Calibri" FontSize="14" TextWrapping="Wrap" MaxWidth="400"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                <TextBlock Text="Описание: " FontFamily="Calibri" FontSize="14" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Description}" FontFamily="Calibri" FontSize="14" TextWrapping="Wrap" MaxWidth="400"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Right">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding Price, StringFormat={}{0} руб.}" TextDecorations="Strikethrough" FontFamily="Calibri" FontSize="14" Foreground="Gray" VerticalAlignment="Center"/>
+                                <TextBlock Text=" | " FontFamily="Calibri" FontSize="16" Margin="5, 0, 5, 0"/>
+                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:f2} руб.}" FontFamily="Calibri" FontSize="18" FontWeight="Bold" Foreground="Red" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Button Content="Заказать" Name="BtnEdit" Margin="0,15,0,0" Height="30" Width="100" HorizontalAlignment="Right"
+                                    FontFamily="Calibri" Background="#70B2AF" CommandParameter="{Binding ProductID}" Click="BtnEdit_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+            <!-- Подсветка красным, если товара нет в наличии -->
+            <ListView.Resources>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding TotalQuantity}" Value="0">
+                            <Setter Property="Background" Value="#FF8080" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.Resources>
+        </ListView>
+
+        <Button Grid.Row="3" Content="Заказы" Name="BtnOrders" HorizontalAlignment="Right" Margin="10" Width="120" Height="30" FontSize="14" Background="#70B2AF" Click="BtnOrder_Click"/>
     </Grid>
 </Page>
