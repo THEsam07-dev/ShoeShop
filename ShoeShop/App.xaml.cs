@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using ShoeShop.DataBase;
 
 namespace ShoeShop
 {
@@ -13,5 +14,7 @@ namespace ShoeShop
     /// </summary>
     public partial class App : Application
     {
+        public static ShoeStoreEntities Context { get; } = new ShoeStoreEntities();
+        public static Users CurrentUser = null;
     }
 }

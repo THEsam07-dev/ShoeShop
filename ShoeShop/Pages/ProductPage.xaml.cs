@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ShoeShop;
 
 namespace ShoeShop.Pages
 {
@@ -23,6 +24,11 @@ namespace ShoeShop.Pages
         public ProductPage()
         {
             InitializeComponent();
+            LViewProduct.ItemsSource = App.Context.View_ProductCatalog.ToList();
+        }
+        private void BtnEnter(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new Page.AuthorizationPage());
         }
     }
 }

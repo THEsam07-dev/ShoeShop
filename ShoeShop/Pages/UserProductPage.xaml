@@ -1,0 +1,28 @@
+﻿<Page x:Class="ShoeShop.Pages.UserProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ShoeShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="UserProductPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" VerticalAlignment="Center">
+            <TextBlock Text="Здрваствуйте, " FontFamily="Calibri" FontSize="14"/>
+            <TextBlock Text="{Binding LastName}" FontFamily="Calibri" FontSize="14"/>
+            <TextBlock Text=" "/>
+            <TextBlock Text="{Binding FirstName}" FontFamily="Calibri" FontSize="14"/>
+        </StackPanel>
+        <LastView Grid.Row="2" Name="LViewProduct">
+            
+        </LastView>
+    </Grid>
+</Page>
